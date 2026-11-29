@@ -589,8 +589,11 @@
     }
 
     // 6. Dog Companion AI (Trailing Joel)
-    let dogTargetX = facing === 'left' ? charX + 125 : charX - 125;
-    let dogTargetY = charY + 35;
+    const isMobileScreen = window.innerWidth <= 640;
+    const dogOffsetX = isMobileScreen ? 60 : 125;
+    const dogOffsetY = isMobileScreen ? 16 : 35;
+    let dogTargetX = facing === 'left' ? charX + dogOffsetX : charX - dogOffsetX;
+    let dogTargetY = charY + dogOffsetY;
 
     if (boneTarget) {
       dogTargetX = boneTarget.x;

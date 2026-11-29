@@ -4325,6 +4325,57 @@ body.modal-scroll-lock {
     margin: 24px 0 20px;
   }
 
+  /* Responsive Character & Dog size on tablets */
+  #character-actor {
+    width: 130px;
+    height: 210px;
+  }
+
+  .character-sprite {
+    width: 490px;
+    height: 690px;
+  }
+
+  .character-shadow {
+    width: 70px;
+    height: 14px;
+    bottom: -15px;
+  }
+
+  #dog-actor {
+    width: 82px;
+    height: 76px;
+  }
+
+  .dog-shadow {
+    width: 44px;
+    height: 10px;
+  }
+
+  .sketch-section {
+    padding: 70px 24px;
+  }
+
+  /* Projects Carousel for medium screens */
+  .projects-carousel-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    gap: 16px;
+  }
+
+  .project-card:nth-child(3) {
+    display: none;
+  }
+
+  .carousel-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
   #mobile-dpad {
     display: grid;
   }
@@ -4332,12 +4383,25 @@ body.modal-scroll-lock {
 
 @media (max-width: 640px) {
   .site-header {
-    height: 64px;
-    padding: 0 16px;
+    height: 56px;
+    padding: 0 10px;
+  }
+
+  .logo-img {
+    height: 28px;
   }
 
   .nav-menu {
-    gap: 12px;
+    gap: 10px;
+    overflow-x: auto;
+    max-width: calc(100% - 110px);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+
+  .nav-menu::-webkit-scrollbar {
+    display: none;
   }
 
   .header-controls {
@@ -4351,8 +4415,8 @@ body.modal-scroll-lock {
   }
 
   .nav-link {
-    font-size: 13px;
-    padding: 4px 2px;
+    font-size: 12.5px;
+    padding: 3px 2px;
   }
 
   .controls-hint-card {
@@ -4373,8 +4437,143 @@ body.modal-scroll-lock {
     display: none;
   }
 
+  /* Responsive Character & Dog size on mobile */
+  #character-actor {
+    width: 90px;
+    height: 145px;
+  }
+
+  .character-sprite {
+    width: 340px;
+    height: 480px;
+  }
+
+  .character-shadow {
+    width: 50px;
+    height: 10px;
+    bottom: -10px;
+  }
+
+  #dog-actor {
+    width: 60px;
+    height: 56px;
+  }
+
+  .dog-shadow {
+    width: 32px;
+    height: 7px;
+  }
+
+  .dog-hint-bubble {
+    top: -30px;
+    font-size: 10px;
+    padding: 1px 6px;
+  }
+
+  .sketch-section {
+    padding: 55px 14px;
+  }
+
+  /* Mobile Projects Carousel: Prevent Next Button from disappearing */
+  .projects-carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    box-sizing: border-box;
+    gap: 10px;
+  }
+
+  .carousel-track {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% - 96px);
+    max-width: calc(100% - 96px);
+    padding: 12px 0;
+    gap: 0;
+    overflow: visible;
+  }
+
+  .project-card:nth-child(2),
+  .project-card:nth-child(3) {
+    display: none !important;
+  }
+
   .project-card {
-    width: 82vw;
+    width: 100% !important;
+    max-width: 280px;
+    margin: 0 auto;
+    padding: 14px;
+    box-sizing: border-box;
+  }
+
+  .project-card:nth-child(2) {
+    transform: none !important;
+  }
+
+  .carousel-btn {
+    position: static;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    font-size: 20px;
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  /* Modal Responsive Nav Elements */
+  .modal-sheet {
+    padding: 24px 14px 18px;
+    width: 94vw;
+    max-height: 90vh;
+    gap: 16px;
+    border-radius: 20px;
+  }
+
+  .modal-close-btn {
+    top: 10px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  .modal-media-stage {
+    min-height: 190px;
+    max-height: 320px;
+  }
+
+  .modal-preview-img,
+  .modal-preview-video {
+    max-height: 320px;
+  }
+
+  .modal-slide-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  .modal-slide-arrow.prev { left: 6px; }
+  .modal-slide-arrow.next { right: 6px; }
+
+  .modal-nav-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .modal-nav-btn {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 13px;
+    text-align: center;
   }
 
   .sketchbook-book {
@@ -4578,5 +4777,64 @@ body.modal-scroll-lock {
   .sound-toggle-btn {
     padding: 5px 8px;
     border-radius: 50%;
+  }
+
+  /* Extra compact character & layout for phones <= 480px */
+  #character-actor {
+    width: 74px;
+    height: 120px;
+  }
+
+  .character-sprite {
+    width: 280px;
+    height: 395px;
+  }
+
+  .character-shadow {
+    width: 40px;
+    height: 8px;
+    bottom: -8px;
+  }
+
+  #dog-actor {
+    width: 48px;
+    height: 45px;
+  }
+
+  .dog-shadow {
+    width: 26px;
+    height: 6px;
+  }
+
+  .dog-hint-bubble {
+    top: -26px;
+    font-size: 9px;
+    padding: 1px 5px;
+  }
+
+  .sketch-section {
+    padding: 45px 10px;
+  }
+
+  .projects-carousel-container {
+    padding: 0 4px;
+    gap: 6px;
+  }
+
+  .carousel-track {
+    width: calc(100% - 80px);
+    max-width: calc(100% - 80px);
+  }
+
+  .project-card {
+    max-width: 240px;
+    padding: 10px;
+  }
+
+  .carousel-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    font-size: 18px;
   }
 }

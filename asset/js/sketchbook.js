@@ -542,16 +542,16 @@
       category: "Book Design & Typography",
       year: "2024",
       client: "Academic & Self-Initiated Publication",
-      image: "asset/image/projects-fundamentalastronomy.png",
+      image: "asset/image/projects-fundamentalastronomy.jpg",
       slides: [
-        "asset/image/projects-fundamentalastronomy.png",
-        "asset/image/projects-fundamentalastronomy1.png",
-        "asset/image/projects-fundamentalastronomy2.png",
+        "asset/image/projects-fundamentalastronomy.jpg",
+        "asset/image/projects-fundamentalastronomy1.jpg",
+        "asset/image/projects-fundamentalastronomy2.jpg",
         "asset/image/projects-fundamentalastronomy3.mp4",
         "asset/image/projects-fundamentalastronomy4.mp4",
-        "asset/image/projects-fundamentalastronomy5.png",
-        "asset/image/projects-fundamentalastronomy6.png",
-        "asset/image/projects-fundamentalastronomy7.png"
+        "asset/image/projects-fundamentalastronomy5.jpg",
+        "asset/image/projects-fundamentalastronomy6.jpg",
+        "asset/image/projects-fundamentalastronomy7.jpg"
       ],
       description: "A conceptual <strong>editorial book</strong> exploring <strong>celestial mechanics</strong>, <strong>astrophysics</strong>, and <strong>monochrome typography</strong> in deep space. Designed with stark monochromatic contrast, orbital geometry, and bespoke <strong>editorial grid systems</strong> created by <strong>Joel Jeremy</strong>.",
       tools: ["Adobe InDesign", "Photoshop", "Editorial Typography", "Grid Systems", "Print Finishing"]
@@ -562,13 +562,13 @@
       category: "Film Poster & Visual Identity",
       year: "2024",
       client: "Samsara TV & Jakarta Film Week",
-      image: "asset/image/projects-tendanganbebas.png",
+      image: "asset/image/projects-tendanganbebas.jpg",
       slides: [
-        "asset/image/projects-tendanganbebas.png",
-        "asset/image/projects-tendanganbebas1.png",
-        "asset/image/projects-tendanganbebas2.png",
-        "asset/image/projects-tendanganbebas3.png",
-        "asset/image/projects-tendanganbebas4.png"
+        "asset/image/projects-tendanganbebas.jpg",
+        "asset/image/projects-tendanganbebas1.jpg",
+        "asset/image/projects-tendanganbebas2.jpg",
+        "asset/image/projects-tendanganbebas3.jpg",
+        "asset/image/projects-tendanganbebas4.jpg"
       ],
       description: "Official <strong>key art and graphic campaign</strong> for the film screening <em>'Tendangan Bebas'</em> featured at <a href=\"https://www.instagram.com/jakartafilmweek?mdxt=MWVoNHRsaDl5OWRvYQ==\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Jakarta Film Week</strong></a>. Features energetic <strong>hand-drawn lettering</strong>, vibrant <strong>street graffiti aesthetics</strong>, urban Jakarta architecture, and gritty sports imagery for <strong>Samsara TV</strong>.",
       tools: ["Adobe Illustrator", "Procreate", "Hand Lettering", "Key Art Direction", "Film Poster Design"]
@@ -579,17 +579,17 @@
       category: "Rebranding & Visual Identity",
       year: "2026",
       client: "Faculty of Design, Universitas Pelita Harapan",
-      image: "asset/image/projects-fduph.png",
+      image: "asset/image/projects-fduph.jpg",
       slides: [
-        "asset/image/projects-fduph.png",
+        "asset/image/projects-fduph.jpg",
         "asset/image/projects-fduph1.mp4",
-        "asset/image/projects-fduph2.png",
-        "asset/image/projects-fduph3.png",
+        "asset/image/projects-fduph2.jpg",
+        "asset/image/projects-fduph3.jpg",
         "asset/image/projects-fduph4.mp4",
-        "asset/image/projects-fduph5.png",
-        "asset/image/projects-fduph6.png",
-        "asset/image/projects-fduph7.png",
-        "asset/image/projects-fduph8.png",
+        "asset/image/projects-fduph5.jpg",
+        "asset/image/projects-fduph6.jpg",
+        "asset/image/projects-fduph7.jpg",
+        "asset/image/projects-fduph8.jpg",
         "asset/image/projects-fduph-9.mp4"
       ],
       description: "Official <strong>rebranding, merchandise, and visual identity system</strong> for <a href=\"https://www.instagram.com/fd.uph?vrfl=ancxcGh6YTRocjdr\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Faculty of Design UPH (@fd.uph)</strong></a> at <strong>Universitas Pelita Harapan</strong>. Developed comprehensive visual branding and extended the identity across academic programs: <strong>Architecture</strong>, <strong>Professional Architect Education (PPAr)</strong>, <strong>Visual Communication Design (VCD)</strong>, <strong>Interior Design</strong>, and <strong>Product Design</strong>.",
@@ -601,9 +601,9 @@
       category: "Cultural Tourism & Editorial Poster",
       year: "2024",
       client: "Panorama JTB / World Tourism Exhibition",
-      image: "asset/image/projects-balitourism.png",
+      image: "asset/image/projects-balitourism.jpg",
       slides: [
-        "asset/image/projects-balitourism.png",
+        "asset/image/projects-balitourism.jpg",
         "asset/image/projects-balitourism2.jpg"
       ],
       description: "A multi-layered <strong>cultural tourism poster</strong> celebrating <strong>Sacred Bali</strong> for international exhibitions. Features rich traditional <strong>Balinese Barong mythology</strong>, gamelan musicians, tropical botanical foliage, and meticulous <strong>hand-rendered line art</strong>.",
@@ -615,11 +615,11 @@
       category: "Audio Branding & Apparel",
       year: "2024",
       client: "HotPost Studio",
-      image: "asset/image/projects-hotpost.png",
+      image: "asset/image/projects-hotpost.jpg",
       slides: [
-        "asset/image/projects-hotpost.png",
-        "asset/image/projects-hotpost-01.png",
-        "asset/image/projects-hotpost-02.png"
+        "asset/image/projects-hotpost.jpg",
+        "asset/image/projects-hotpost-01.jpg",
+        "asset/image/projects-hotpost-02.jpg"
       ],
       description: "<strong>Visual identity system</strong> and studio sweatshirt apparel crafted for <strong>audio engineers</strong> and <strong>digital creators</strong>. Features a dynamic <strong>flame soundwave equalizer motif</strong> set against studio console mixing aesthetics and custom streetwear lookbook.",
       tools: ["Apparel Design", "Soundwave Vector Art", "Identity Systems", "Lookbook Direction"]
