@@ -41,8 +41,12 @@
   const cvModal = document.getElementById('cv-profile-modal');
   const navItems = document.querySelectorAll('.nav-item');
   const sections = document.querySelectorAll('.sketch-section');
-  const homeGrassEl = document.getElementById('home-grass-bg') || document.querySelector('#home .section-doodle-bg');
-  const portalGrassEl = document.getElementById('portal-grass-bg') || document.querySelector('.portal-grass-bg');
+  const homeGrassBase = document.getElementById('home-grass-base');
+  const homeGrassBlown1 = document.getElementById('home-grass-blown1');
+  const homeGrassBlown2 = document.getElementById('home-grass-blown2');
+  const portalGrassBase = document.getElementById('portal-grass-base');
+  const portalGrassBlown1 = document.getElementById('portal-grass-blown1');
+  const portalGrassBlown2 = document.getElementById('portal-grass-blown2');
 
   // Input State
   const keys = {
@@ -131,12 +135,19 @@
     }
   }
 
-  // Set Grass Background Sprite helper
-  function setGrassSrc(src) {
-    if (currentGrassSrc === src) return;
-    currentGrassSrc = src;
-    if (homeGrassEl) homeGrassEl.src = src;
-    if (portalGrassEl) portalGrassEl.src = src;
+  // Set Grass Background Frame helper (GPU opacity toggle, ZERO image re-decoding)
+  let currentGrassFrame = 'base';
+  function setGrassFrame(frame) {
+    if (currentGrassFrame === frame) return;
+    currentGrassFrame = frame;
+
+    if (homeGrassBase) homeGrassBase.classList.toggle('active', frame === 'base');
+    if (homeGrassBlown1) homeGrassBlown1.classList.toggle('active', frame === 'blown1');
+    if (homeGrassBlown2) homeGrassBlown2.classList.toggle('active', frame === 'blown2');
+
+    if (portalGrassBase) portalGrassBase.classList.toggle('active', frame === 'base');
+    if (portalGrassBlown1) portalGrassBlown1.classList.toggle('active', frame === 'blown1');
+    if (portalGrassBlown2) portalGrassBlown2.classList.toggle('active', frame === 'blown2');
   }
 
   // Trigger Grass Blown Animation
@@ -146,7 +157,7 @@
     grassBlownFrame = 1;
     grassBlownFrameTimer = 0;
     grassIdleTime = 0;
-    setGrassSrc(SPRITES.grassHomeBlown1);
+    setGrassFrame('blown1');
   }
 
   // Handle Keyboard Input (Case-insensitive, supports WASD & Arrow keys reliably)
@@ -564,10 +575,10 @@
         grassBlownFrameTimer = 0;
         grassIdleTime = 0;
         nextGrassBlownDelay = 4000 + Math.random() * 4000;
-        setGrassSrc(SPRITES.grassHome);
+        setGrassFrame('base');
       } else {
-        const targetGrassSrc = (grassBlownFrame === 1) ? SPRITES.grassHomeBlown1 : SPRITES.grassHomeBlown2;
-        setGrassSrc(targetGrassSrc);
+        const targetFrame = (grassBlownFrame === 1) ? 'blown1' : 'blown2';
+        setGrassFrame(targetFrame);
       }
     }
 
@@ -978,6 +989,6 @@
     grassBlownFrame = 1;
     grassBlownFrameTimer = 0;
     nextGrassBlownDelay = INITIAL_ENTER_BLOWN_DELAY;
-    setGrassSrc(SPRITES.grassHome);
+    setGrassFrame('base');
   });
 })();

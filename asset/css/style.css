@@ -439,6 +439,59 @@ body {
   opacity: 0.85;
 }
 
+/* Layered Grass Containers & GPU-Accelerated Wind Crossfade */
+.portal-grass-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 95px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.home-grass-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.grass-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease-in-out;
+  will-change: opacity;
+  pointer-events: none;
+}
+
+.portal-grass-wrapper .grass-layer {
+  top: auto;
+  bottom: 0;
+}
+
+.home-grass-wrapper .grass-layer.active {
+  opacity: 0.95;
+  visibility: visible;
+}
+
+.portal-grass-wrapper .grass-layer.active {
+  opacity: 0.85;
+  visibility: visible;
+}
+
 .portal-header {
   position: relative;
   z-index: 2;
