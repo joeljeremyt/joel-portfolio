@@ -58,6 +58,30 @@
   <!-- Cursor Scribble Canvas -->
   <canvas id="cursor-trail-canvas" aria-hidden="true"></canvas>
 
+  <!-- Custom Hand-Drawn Animated Pencil Cursor -->
+  <div id="sketch-pencil-cursor" class="sketch-pencil-cursor" aria-hidden="true">
+    <svg class="pencil-cursor-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <filter id="pencil-shadow" x="-20%" y="-20%" width="150%" height="150%">
+        <feDropShadow dx="1.5" dy="2.5" stdDeviation="1" flood-color="rgba(0,0,0,0.22)" />
+      </filter>
+      <g filter="url(#pencil-shadow)">
+        <!-- Graphite Tip -->
+        <polygon points="2,34 9,31 5,27" fill="#1a1918" stroke="#1a1918" stroke-width="1.2" stroke-linejoin="round"/>
+        <!-- Shaved Wood Cone -->
+        <polygon points="9,31 5,27 11,21 15,25" fill="#ffffff" stroke="#1a1918" stroke-width="1.5" stroke-linejoin="round"/>
+        <line x1="7" y1="29" x2="13" y2="23" stroke="#1a1918" stroke-width="1"/>
+        <!-- Hexagonal Pencil Body -->
+        <polygon points="11,21 15,25 25,15 21,11" fill="#ffffff" stroke="#1a1918" stroke-width="1.8" stroke-linejoin="round"/>
+        <line x1="13" y1="23" x2="23" y2="13" stroke="#1a1918" stroke-width="1.2"/>
+        <!-- Ferrule (metal band) -->
+        <polygon points="21,11 25,15 28,12 24,8" fill="#1a1918" stroke="#1a1918" stroke-width="1.5" stroke-linejoin="round"/>
+        <line x1="22.5" y1="9.5" x2="26.5" y2="13.5" stroke="#ffffff" stroke-width="1"/>
+        <!-- Eraser -->
+        <polygon points="24,8 28,12 32,8 28,4" fill="#ffffff" stroke="#1a1918" stroke-width="1.8" stroke-linejoin="round"/>
+      </g>
+    </svg>
+  </div>
+
   <!-- Hand-Drawn Dynamic Breezy Wind Swoosh Layer -->
   <div id="wind-swoosh-layer" class="wind-swoosh-layer" aria-hidden="true"></div>
 

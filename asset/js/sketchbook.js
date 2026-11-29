@@ -452,6 +452,112 @@
     lastMouseY = null;
   });
 
+  // =========================================================================
+  // ANIMATED BLACK & WHITE PENCIL CURSOR (Back and forth drawing motion)
+  // =========================================================================
+  const pencilCursor = document.getElementById('sketch-pencil-cursor');
+  const pencilSvg = pencilCursor ? pencilCursor.querySelector('.pencil-cursor-svg') : null;
+
+  let pencilLastX = 0;
+  let pencilLastY = 0;
+  let wigglePhase = 0;
+  let currentRotation = 0;
+  let targetRotation = 0;
+  let isMovingPencil = false;
+  let moveStopTimer = null;
+  let isPressing = false;
+
+  function initPencilCursor() {
+    if (!pencilCursor || !pencilSvg) return;
+
+    // Only enable on desktop pointer devices
+    if (window.matchMedia('(hover: none) or (pointer: coarse)').matches) {
+      return;
+    }
+
+    document.addEventListener('pointerenter', () => {
+      pencilCursor.classList.add('active');
+    });
+
+    document.addEventListener('pointerleave', () => {
+      pencilCursor.classList.remove('active');
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      pencilCursor.classList.add('active');
+      const curX = e.clientX;
+      const curY = e.clientY;
+
+      const dx = curX - pencilLastX;
+      const dy = curY - pencilLastY;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist > 1.2) {
+        isMovingPencil = true;
+        // Wiggle oscillates back and forth proportionally to movement!
+        wigglePhase += dist * 0.22;
+        targetRotation = Math.sin(wigglePhase) * 16; // Oscillates ±16° around the tip!
+
+        clearTimeout(moveStopTimer);
+        moveStopTimer = setTimeout(() => {
+          isMovingPencil = false;
+          targetRotation = 0;
+        }, 65);
+      }
+
+      pencilLastX = curX;
+      pencilLastY = curY;
+
+      // Position the pencil tip directly at mouse coordinates (tip is at 2px, 34px in SVG)
+      pencilCursor.style.transform = `translate3d(${curX - 2}px, ${curY - 34}px, 0)`;
+
+      // Check if hovering clickable or text input
+      const target = e.target;
+      if (target) {
+        if (['INPUT', 'TEXTAREA'].includes(target.tagName) || target.isContentEditable) {
+          pencilCursor.classList.add('hidden');
+        } else {
+          pencilCursor.classList.remove('hidden');
+          const isClickable = target.closest('a, button, [role="button"], .project-card, .interactive-polaroid, .interactive-cv, .interactive-house, .timeline-card, .clickable');
+          pencilCursor.classList.toggle('is-clickable', !!isClickable);
+        }
+      }
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.button === 0) { // Primary click
+        isPressing = true;
+        pencilCursor.classList.add('is-pressing');
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      isPressing = false;
+      pencilCursor.classList.remove('is-pressing');
+    });
+
+    window.addEventListener('pointercancel', () => {
+      isPressing = false;
+      pencilCursor.classList.remove('is-pressing');
+    });
+
+    // Smooth animation loop for back-and-forth drawing motion
+    function renderPencilWiggle() {
+      if (!isMovingPencil) {
+        currentRotation += (0 - currentRotation) * 0.16;
+      } else {
+        currentRotation += (targetRotation - currentRotation) * 0.35;
+      }
+
+      const pressAngle = isPressing ? -8 : 0;
+      const pressScale = isPressing ? 0.92 : 1;
+      pencilSvg.style.transform = `rotate(${currentRotation + pressAngle}deg) scale(${pressScale})`;
+
+      requestAnimationFrame(renderPencilWiggle);
+    }
+    requestAnimationFrame(renderPencilWiggle);
+  }
+
   // Eraser Button
   const eraserBtn = document.getElementById('floating-eraser-btn');
   if (eraserBtn) {
@@ -2731,6 +2837,7 @@
 
   // Run initial setup
   initTrailCanvas();
+  initPencilCursor();
   restoreReleasedPetsOnStartup();
   initBreezyWindSystem();
 

@@ -60,7 +60,7 @@ body {
   /* click-clack thin */
   font-size: 18px;
   line-height: 1.55;
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><polygon points="3,21 3,17 15,5 19,9 7,21" fill="%232a2926"/><polygon points="2,22 4,22 3,20" fill="%23111"/><polygon points="15,5 18,2 22,6 19,9" fill="%23fcc419"/></svg>') 2 22, auto;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'%3E%3Cpolygon points='2,30 7,29 3,25' fill='%231a1918' stroke='%231a1918' stroke-width='1'/%3E%3Cpolygon points='7,29 3,25 9,19 13,23' fill='%23ffffff' stroke='%231a1918' stroke-width='1.5'/%3E%3Cpolygon points='9,19 13,23 23,13 19,9' fill='%23ffffff' stroke='%231a1918' stroke-width='1.5'/%3E%3Cline x1='11' y1='21' x2='21' y2='11' stroke='%231a1918' stroke-width='1'/%3E%3Cpolygon points='19,9 23,13 26,10 22,6' fill='%231a1918' stroke='%231a1918' stroke-width='1.2'/%3E%3Cpolygon points='22,6 26,10 29,7 25,3' fill='%23ffffff' stroke='%231a1918' stroke-width='1.5'/%3E%3C/svg%3E") 2 30, auto;
   user-select: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -152,6 +152,68 @@ body {
   height: 100vh;
   pointer-events: none;
   z-index: 90;
+}
+
+/* ==========================================================================
+   CUSTOM ANIMATED PENCIL CURSOR (Black & White Drawing Motion)
+   ========================================================================== */
+.sketch-pencil-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0;
+  will-change: transform, opacity;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.2s ease;
+}
+
+.sketch-pencil-cursor.active {
+  opacity: 1;
+}
+
+.sketch-pencil-cursor.hidden {
+  opacity: 0 !important;
+}
+
+.pencil-cursor-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: 2px 34px; /* Graphite tip anchor! */
+  transition: transform 0.05s linear;
+  will-change: transform;
+}
+
+/* Hovering interactive / clickable elements */
+.sketch-pencil-cursor.is-clickable .pencil-cursor-svg {
+  filter: drop-shadow(0 0 4px rgba(252, 196, 25, 0.65));
+}
+
+/* Mouse pressing down (drawing on paper) */
+.sketch-pencil-cursor.is-pressing .pencil-cursor-svg {
+  filter: drop-shadow(0 0 6px rgba(42, 41, 38, 0.4));
+}
+
+/* On mouse/fine-pointer screens: hide standard cursor on body and interactive items */
+@media (hover: hover) and (pointer: fine) {
+  body, a, button, [role="button"], .project-card, .interactive-polaroid, .interactive-cv, .interactive-house, .timeline-card {
+    cursor: none !important;
+  }
+
+  input, textarea, [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+/* Disable custom DOM cursor on touch devices */
+@media (hover: none) or (pointer: coarse) {
+  .sketch-pencil-cursor {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -4476,18 +4538,215 @@ body.modal-scroll-lock {
     display: none;
   }
 
-  .about-profile-zone,
-  .about-cv-zone,
-  .about-house-zone {
+  /* Section Header Sizing on Mobile */
+  .section-title {
+    font-size: clamp(1.9rem, 7vw, 2.4rem);
+  }
+
+  .title-line {
+    max-width: 60px;
+  }
+
+  .section-subtitle-tag {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    margin-top: -6px;
+    margin-bottom: 14px;
+  }
+
+  /* About Section Clickable Assets & Speech Bubbles on Mobile */
+  .about-grid {
+    gap: 28px;
+    width: 100%;
+  }
+
+  .about-profile-zone {
     flex-direction: column;
     align-items: center;
     text-align: center;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .about-cv-zone,
+  .about-house-zone {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    width: 100%;
   }
 
   .about-profile-zone .speech-bubble::before,
   .about-cv-zone .speech-bubble::before,
   .about-house-zone .speech-bubble::before {
     display: none;
+  }
+
+  .interactive-polaroid {
+    width: 155px;
+    padding-top: 10px;
+  }
+
+  .polaroid-img {
+    width: 100%;
+    max-width: 155px;
+  }
+
+  .interactive-cv {
+    width: 145px;
+    padding-top: 6px;
+  }
+
+  .cv-img {
+    width: 100% !important;
+    max-width: 145px;
+  }
+
+  .interactive-house {
+    width: 165px;
+    padding-top: 10px;
+  }
+
+  .house-img {
+    width: 100%;
+    max-width: 165px;
+  }
+
+  .click-hint-badge {
+    top: -34px;
+    font-size: 12px;
+    padding: 3px 10px;
+    gap: 4px;
+  }
+
+  .click-hint-badge svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .speech-bubble {
+    padding: 14px 18px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .speech-text {
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .cv-card-preview {
+    margin-top: 8px;
+    max-width: 240px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cv-preview-thumb {
+    height: 130px;
+  }
+
+  .cv-enlarge-tag {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+
+  .cv-modal-card {
+    width: 94vw;
+    padding: 20px 14px 14px;
+    max-height: 90vh;
+  }
+
+  /* Experience Section Timeline on Mobile */
+  .timeline-container {
+    padding: 16px 4px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .timeline-spine {
+    left: 14px;
+    width: 3px;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(even),
+  .timeline-item:nth-child(odd) {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding-left: 36px;
+    margin-bottom: 28px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .timeline-pin {
+    left: 14px;
+    top: 18px;
+    width: 18px;
+    height: 18px;
+    border-width: 2px;
+  }
+
+  .timeline-card {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 18px;
+    box-sizing: border-box;
+  }
+
+  .timeline-group-marker {
+    justify-content: flex-start;
+    padding-left: 36px;
+    margin: 18px 0 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .timeline-group-badge {
+    font-size: 11px;
+    padding: 4px 12px;
+    letter-spacing: 0.8px;
+    white-space: normal;
+    text-align: left;
+    max-width: 100%;
+    box-sizing: border-box;
+    line-height: 1.35;
+  }
+
+  .timeline-year {
+    font-size: 11.5px;
+    letter-spacing: 0.8px;
+  }
+
+  .timeline-role {
+    font-size: 17px;
+    margin: 3px 0;
+    line-height: 1.25;
+  }
+
+  .timeline-org {
+    font-size: 12.5px;
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+
+  .timeline-desc {
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .timeline-desc ul {
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .timeline-desc li {
+    padding-left: 14px;
   }
 
   /* Responsive Character & Dog size on mobile */
@@ -4889,5 +5148,165 @@ body.modal-scroll-lock {
     height: 36px;
     min-width: 36px;
     font-size: 18px;
+  }
+
+  /* Extra compact Section Title on small phones */
+  .section-title {
+    font-size: clamp(1.6rem, 6.5vw, 2rem);
+  }
+
+  .title-line {
+    max-width: 40px;
+  }
+
+  /* Extra compact About section assets for phones <= 480px */
+  .about-grid {
+    gap: 20px;
+  }
+
+  .about-profile-zone,
+  .about-cv-zone,
+  .about-house-zone {
+    gap: 10px;
+  }
+
+  .interactive-polaroid {
+    width: 125px;
+    padding-top: 8px;
+  }
+
+  .polaroid-img {
+    max-width: 125px;
+  }
+
+  .interactive-cv {
+    width: 118px;
+    padding-top: 4px;
+  }
+
+  .cv-img {
+    max-width: 118px;
+  }
+
+  .interactive-house {
+    width: 135px;
+    padding-top: 8px;
+  }
+
+  .house-img {
+    max-width: 135px;
+  }
+
+  .click-hint-badge {
+    top: -28px;
+    font-size: 10.5px;
+    padding: 2px 8px;
+    gap: 3px;
+    box-shadow: 1.5px 2px 0 var(--pencil-black);
+  }
+
+  .click-hint-badge svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .speech-bubble {
+    padding: 10px 14px;
+    border-radius: 16px;
+  }
+
+  .speech-text {
+    font-size: 0.9rem;
+    line-height: 1.38;
+  }
+
+  .cv-card-preview {
+    max-width: 200px;
+  }
+
+  .cv-preview-thumb {
+    height: 105px;
+  }
+
+  .cv-enlarge-tag {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+
+  /* Extra compact Experience timeline for phones <= 480px */
+  .timeline-container {
+    padding: 10px 2px;
+  }
+
+  .timeline-spine {
+    left: 10px;
+    width: 2.5px;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(even),
+  .timeline-item:nth-child(odd) {
+    padding-left: 28px;
+    margin-bottom: 22px;
+  }
+
+  .timeline-pin {
+    left: 10px;
+    top: 15px;
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+  }
+
+  .timeline-card {
+    padding: 11px 13px;
+    border-radius: 15px;
+  }
+
+  .timeline-group-marker {
+    padding-left: 28px;
+    margin: 14px 0 12px;
+  }
+
+  .timeline-group-badge {
+    font-size: 9.5px;
+    padding: 3px 9px;
+    letter-spacing: 0.5px;
+    border-radius: 16px;
+  }
+
+  .timeline-year {
+    font-size: 10.5px;
+  }
+
+  .timeline-role {
+    font-size: 15px;
+    margin: 2px 0;
+    line-height: 1.25;
+  }
+
+  .timeline-org {
+    font-size: 11.5px;
+    margin-bottom: 5px;
+  }
+
+  .timeline-desc {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .timeline-desc ul {
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .timeline-desc li {
+    padding-left: 12px;
+  }
+
+  .section-subtitle-tag {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
   }
 }
